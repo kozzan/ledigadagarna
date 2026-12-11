@@ -1,6 +1,7 @@
 """python3 -m unittest -q tools.test — the checks that fail if a date rule breaks."""
 import unittest, datetime as dt, os, subprocess, sys
 from tools import holidays as H
+from tools import build
 
 D = dt.date
 
@@ -65,10 +66,17 @@ class Dates(unittest.TestCase):
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         subprocess.run([sys.executable, "tools/build.py"], cwd=root, check=True, capture_output=True)
         home = open(os.path.join(root, "dist/index.html"), encoding="utf-8").read()
-        self.assertIn("<h1>Vilken vecka är det höstlov? Vecka 44", home)
+        self.assertIn("<h1>" + ("Vilken vecka är det höstlov? Vecka 44" if build.home_focus(build.TODAY) == "hostlov" else "Röda dagar"), home)
         self.assertNotIn("<h1>Lediga dagar", home)
         kal = open(os.path.join(root, "dist/kalender/2026/8/index.html"), encoding="utf-8").read()
         self.assertIn('<meta name="robots" content="noindex, follow">', kal)
+
+    def test_home_focus_follows_the_season(self):
+        self.assertEqual(build.home_focus(dt.date(2026, 9, 1)), "hostlov")
+        self.assertEqual(build.home_focus(dt.date(2026, 11, 1)), "hostlov")   # höstlov week 44 ends 1 Nov 2026
+        self.assertEqual(build.home_focus(dt.date(2026, 11, 2)), 2027)
+        self.assertEqual(build.home_focus(dt.date(2026, 12, 11)), 2027)
+        self.assertEqual(build.home_focus(dt.date(2027, 3, 1)), 2027)
 
     def test_build_runs(self):
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
