@@ -248,6 +248,14 @@ def page_year(y):
             "priority": "0.9", "body": body, "head": faq(plan_faq(y))}, y)
 
 
+def home_focus(today):
+    """What the home page leads with: höstlov from August to the end of höstlov week, else the red days of the coming year."""
+    hl_end = week_range(today.year, SKOLLOV["hostlov"])[1]
+    if dt.date(today.year, 8, 1) <= today <= hl_end:
+        return "hostlov"
+    return today.year + 1 if today > hl_end else today.year
+
+
 def page_home():
     """Its own page, not a copy of /<year>/: what's next from today. Rebuilt daily by the deploy cron."""
     y = TODAY.year
@@ -276,13 +284,24 @@ def page_home():
     hl_answer = (f'Höstlovet {hl_y} är vecka {hv}, {wk(hl_y, hv)}. ' + (f'Höstlovet {y} har redan varit. ' if hl_y != y else '') +
                  f'Vecka {hv} gäller bland annat i Stockholm och Lerum, men kontrollera din kommuns läsårstider.')
     hl_rows = "".join(f'<tr><th scope="row">{x}</th><td class="d">V. {hv}</td><td class="datum">{wk(x, hv)}</td></tr>' for x in (y, y + 1))
+    focus = home_focus(TODAY)
+    if focus == "hostlov":
+        lead = f'<h1>Vilken vecka är det höstlov? Vecka {hv} – och när du är ledig nästa gång</h1>\n<p>{hl_answer}</p>'
+        title = f"Vilken vecka är det höstlov? Vecka {hv}, datum {hl_y}"
+        desc = f"Höstlovet {hl_y} är vecka {hv}, {hol.sv(week_range(hl_y, hv)[0])}–{hol.sv(week_range(hl_y, hv)[1])}. Dessutom nästa röda dag, nästa klämdag och nästa skollov."
+    else:
+        fred = [h for h in hol.year(focus) if h["red"]]; fwd = sum(h["date"].weekday() < 5 for h in fred); fk = len(hol.klamdagar(focus))
+        lead = (f'<h1>Röda dagar {focus} – och när du är ledig nästa gång</h1>\n'
+                f'<p>{focus} har {len(fred)} röda dagar, varav {fwd} infaller på en vardag, och {fk} klämdagar. '
+                f'<a href="/{focus}/">Alla röda dagar {focus} →</a></p>')
+        title = f"Röda dagar {focus} – helgdagar, klämdagar och nästa lediga dag"
+        desc = f"{focus} har {len(fred)} röda dagar, {fwd} på vardagar, och {fk} klämdagar. Nästa röda dag är {nxt_red['name'].lower()} {hol.sv(d)}."
     def yr(x):
         red = [h for h in hol.year(x) if h["red"]]; k = hol.klamdagar(x)
         return (f'<tr><th scope="row"><a href="/{x}/">{x}</a></th><td class="datum">{len(red)}</td>'
                 f'<td class="d">{sum(h["date"].weekday() < 5 for h in red)}</td><td class="d"><a href="/klamdagar/{x}/">{len(k)}</a></td></tr>')
     body = f"""<div class="wrap cols"><div>
-<h1>Vilken vecka är det höstlov? Vecka {hv} – och när du är ledig nästa gång</h1>
-<p>{hl_answer}</p>
+{lead}
 <p>Nästa röda dag är {nxt_red["name"].lower()}, {t(d)} (vecka {hol.week(d)}), <span data-countdown="{d.isoformat()}">{days_until(d)}</span>. Just nu är det vecka {hol.week(TODAY)}.</p>
 <div class="ad ad-728x90 desktop-ad">Annons 728×90</div>
 <div class="ad ad-320x100 mobile-ad">Annons 320×100</div>
@@ -301,9 +320,7 @@ def page_home():
 <div class="tablewrap"><table>{caption("Röda dagar och klämdagar per år")}<thead><tr><th scope="col">År</th><th scope="col" class="datum">Röda dagar</th><th scope="col" class="d">På vardagar</th><th scope="col" class="d">Klämdagar</th></tr></thead><tbody>{"".join(yr(x) for x in YEARS)}</tbody></table></div>
 {C.HOME.format(y=y)}
 </div>{sidebar(y)}</div>"""
-    return {"route": "/", "title": f"Vilken vecka är det höstlov? Vecka {hv}, datum {hl_y}",
-            "desc": f"Höstlovet {hl_y} är vecka {hv}, {hol.sv(week_range(hl_y, hv)[0])}–{hol.sv(week_range(hl_y, hv)[1])}. Dessutom nästa röda dag, nästa klämdag och nästa skollov.",
-            "priority": "1.0", "body": body}
+    return {"route": "/", "title": title, "desc": desc, "priority": "1.0", "body": body}
 
 
 def tile(d, y_off, take, red_dates, klam_dates):
