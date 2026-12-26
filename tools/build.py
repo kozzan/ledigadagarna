@@ -394,6 +394,7 @@ def page_skollov(y):
     for v in L.values(): by_week.setdefault(v["sportlov"], []).append(v["namn"])
     summary = " ".join(f"Vecka {w}: {', '.join(sorted(ns))}." for w, ns in sorted(by_week.items()))
     span = lambda yy, w: f"{hol.sv(week_range(yy, w)[0])} – {hol.sv(week_range(yy, w)[1])}"
+    tips = ", ".join(f'<a href="/sportlov/{k}/">{v["namn"]}</a>' for k, v in C.SPORTLOV.items())
     faqs = [(f"Vilken vecka är höstlovet {y}?", f"Vecka {hv}, {span(y, hv)}, i hela landet.")]
     faqs += [(f"Vilka län har sportlov vecka {w} {y}?", f"{', '.join(sorted(ns))}: {span(y, w)}.") for w, ns in sorted(by_week.items())]
     faqs += [(f"När är sportlovet {y} i Stockholm?", f"Vecka {L['stockholm']['sportlov']}, {span(y, L['stockholm']['sportlov'])}.")]
@@ -405,6 +406,7 @@ def page_skollov(y):
 {year_switch("/skollov/{}/", y)}
 <div class="tablewrap"><table>{caption(f"Sportlov och höstlov {y} per län")}<thead><tr><th scope="col">Län</th><th scope="col" class="datum">Sportlov</th><th scope="col" class="d">Datum</th><th scope="col" class="d">Höstlov</th><th scope="col" class="d">Datum</th></tr></thead><tbody>{rows}</tbody></table></div>
 {lov_faq_note()}
+<p>Tips för sportlovet: {tips}</p>
 {C.HUB["skollov"].format(y=y)}
 <div class="ad ad-336x280 desktop-ad">Annons 336×280</div>
 <div class="ad ad-300x250 mobile-ad">Annons 300×250</div>
@@ -414,6 +416,44 @@ def page_skollov(y):
     return past({"route": f"/skollov/{y}/", "title": f"Sportlov och höstlov {y} – vecka och datum för alla län",
             "desc": f"Sportlov {y} vecka för vecka i alla 21 län, och höstlov vecka {hv}. Datum och veckonummer.", "priority": "0.8",
             "body": body, "head": faq(faqs)}, y)
+
+
+def sportlov_year(w):
+    """The coming sportlov: this year's week w until it has ended, then next year's."""
+    y = TODAY.year
+    return y if week_range(y, w)[1] >= TODAY else y + 1
+
+
+def page_sportlov(city):
+    c = C.SPORTLOV[city]; lan = SKOLLOV["lan"][c["lan"]]; w = lan["sportlov"]; y = sportlov_year(w)
+    a = week_range(y, w)[0]; b = a + dt.timedelta(4)   # school days, Monday–Friday
+    span = f"{t(a)} – {t(b)}"
+    rows = "".join(f'<tr><th scope="row"><a href="{url}" rel="noopener">{name}</a></th><td>{what}</td><td class="d">{price}</td></tr>'
+                   for name, url, what, price in c["tips"])
+    others = " ".join(f'<a href="/sportlov/{k}/">Sportlov i {v["namn"]} →</a>' for k, v in C.SPORTLOV.items() if k != city)
+    plain = f"{hol.sv(a)} – {hol.sv(b)}"
+    faqs = [(f"När är sportlovet {y} i {c['namn']}?", f"Vecka {w}, {plain}. {c['scope']}"),
+            (f"Vad kan man göra med barn på sportlovet i {c['namn']}?", c["faq_what"]),
+            (f"Finns det gratis aktiviteter på sportlovet i {c['namn']}?", c["faq_free"])]
+    body = f"""<div class="wrap cols"><div>
+<h1>Sportlov i {c['namn']} {y}</h1>
+<p>Sportlovet {y} i {c['namn']} är vecka {w}, {span}. {c['scope']}</p>
+<div class="ad ad-728x90 desktop-ad">Annons 728×90</div>
+<div class="ad ad-320x100 mobile-ad">Annons 320×100</div>
+<h2 id="gora">Saker att göra med barn på sportlovet</h2>
+<p>{c['intro']}</p>
+<div class="tablewrap"><table>{caption(f"Sportlov i {c['namn']}: tips för familjer")}<thead><tr><th scope="col">Ställe</th><th scope="col">Vad</th><th scope="col" class="d">Pris</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="small">{C.SPORTLOV_NOTE}</p>
+<h2 id="lovaktiviteter">Kommunens lovaktiviteter</h2>
+<p>{c['lov']}</p>
+<div class="ad ad-336x280 desktop-ad">Annons 336×280</div>
+<div class="ad ad-300x250 mobile-ad">Annons 300×250</div>
+<div class="faq">{"".join(f"<h3>{q}</h3><p>{x}</p>" for q, x in faqs)}</div>
+<div class="links"><a href="/skollov/{y}/#{c['lan']}">Sportlov {y} i alla län →</a>{others}</div>
+</div>{sidebar(y)}</div>"""
+    return {"route": f"/sportlov/{city}/", "title": f"Sportlov {c['namn']} {y} – vecka {w}, datum och tips för barn",
+            "desc": f"Sportlovet {y} i {c['namn']} är vecka {w} ({plain}). Tips på vad ni kan göra med barnen, gratis och inomhus.",
+            "priority": "0.8", "body": body, "head": faq(faqs)}
 
 
 def moved(route, to):
@@ -583,6 +623,7 @@ def page_group(slug):
 def generated():
     pages = [page_home()] + [page_year(y) for y in YEARS]
     pages += [page_klam(y) for y in YEARS] + [page_skollov(y) for y in YEARS]
+    pages += [page_sportlov(c) for c in C.SPORTLOV]
     # län pages were thin near-duplicates and got dropped from Google (Sep 2026); folded into the hub
     pages += [moved(f"/skollov/{y}/{lan}/", f"/skollov/{y}/#{lan}") for y in YEARS for lan in SKOLLOV["lan"]]
     pages += [page_month(y, m) for y in YEARS for m in range(1, 13)]
