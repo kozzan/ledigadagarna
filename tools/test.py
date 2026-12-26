@@ -195,6 +195,18 @@ class Site64(unittest.TestCase):
         self.assertIn("182 / 365 × 25 = 12,47", lag)
         self.assertIn("senast 31 mars 2032", lag)
 
+    def test_sportlov_city_pages(self):
+        sitemap = built("sitemap.xml")
+        for city, week in (("stockholm", 9), ("goteborg", 7), ("malmo", 8)):
+            y = H.D.today().year
+            if H.D.fromisocalendar(y, week, 7) < H.D.today(): y += 1
+            page = built(f"sportlov/{city}/index.html")
+            self.assertIn(f"vecka {week}", page, city)
+            self.assertIn(f'datetime="{H.D.fromisocalendar(y, week, 1).isoformat()}"', page, city)
+            self.assertIn('"@type": "FAQPage"', page, city)
+            self.assertIn(f"ledigadagarna.se/sportlov/{city}/<", sitemap, city)
+        self.assertIn('href="/sportlov/stockholm/"', built(f"skollov/{H.D.today().year}/index.html"))
+
 
 if __name__ == "__main__":
     unittest.main()

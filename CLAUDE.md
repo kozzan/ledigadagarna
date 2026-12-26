@@ -25,7 +25,7 @@ python3 tools/build.py
   påsk/midsommar/jul). Text edits go here, never in build.py.
 - `tools/build.py` — renders `site/pages/**` (hand-written, `<!--meta -->`
   block) plus generated pages: `/`, `/<year>/`, `/klamdagar/<y>/`,
-  `/skollov/<y>/`, `/kalender/<y>/<m>/`, `/<day-slug>/`, `/pask/`, `/midsommar/`, `/jul/`.
+  `/skollov/<y>/`, `/sportlov/<city>/` (city copy in `copy.SPORTLOV`), `/kalender/<y>/<m>/`, `/<day-slug>/`, `/pask/`, `/midsommar/`, `/jul/`.
 - `site/data/skollov.json` — per-region lov weeks. Municipal, must be verified by hand each year.
 - `site/_layout.html`, `site/assets/app.js` — consent (Consent Mode v2 before
   the AdSense tag), theme toggle, one-push-per-slot ad mounting. Copied from

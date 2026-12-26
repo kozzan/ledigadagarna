@@ -236,3 +236,66 @@ DAYS["nyarsafton"] = """
 <p>Ligger nyårsafton och nyårsdagen på torsdag och fredag får du fyra dagar i rad utan semester. Mellandagarna före nyårsafton är de klassiska klämdagarna i slutet av året.</p>
 <p>Systembolaget är stängt, så inköpen görs senast dagen före. Butiker stänger tidigt på eftermiddagen och kollektivtrafiken går ofta med extra turer på natten. Strax före tolv läses Tennysons dikt Nyårsklockan upp från Skansen i tv, en tradition sedan slutet av 1800-talet.</p>
 """
+
+
+# Sportlov per city. Venues checked on their own websites 2026-12-26; re-check before each sportlov.
+# Prices only where the venue states them. (name, url, what, price)
+SPORTLOV_NOTE = ("Uppgifterna är hämtade från respektive ställes webbplats i december 2026. "
+                 "Öppettider och priser kan ändras, så kolla innan ni åker.")
+SPORTLOV = {
+    "stockholm": {
+        "namn": "Stockholm", "lan": "stockholm",
+        "scope": "Det gäller grundskolorna i Stockholms stad och de flesta kommuner i länet, men kolla din skolas läsårstider.",
+        "intro": "Många av Stockholms museer är gratis för barn, och när det är kallt finns både isbana mitt i city och skidbacke i stan.",
+        "tips": [
+            ("Vasamuseet", "https://www.vasamuseet.se/", "Regalskeppet Vasa från 1600-talet, på Djurgården.", "Gratis för barn 0–18 år"),
+            ("Naturhistoriska riksmuseet", "https://www.nrm.se/", "Djur, dinosaurier och rymden, plus filmer i Cosmonova.", "Utställningarna gratis för barn 2–18 år"),
+            ("Tekniska museet", "https://www.tekniskamuseet.se/", "Teknik att prova själv, med Teknoleket för de yngsta.", "Gratis för barn 0–6 år"),
+            ("Junibacken", "https://www.junibacken.se/", "Sagohus med Astrid Lindgrens figurer, för barn 0–8 år.", "Entré"),
+            ("Rum för Barn, Kulturhuset", "https://kulturhusetstadsteatern.se/bibliotek/rum-for-barn", "Bibliotek och lekrum för barn 0–9 år vid Sergels torg.", "Gratis"),
+            ("Kungsträdgårdens isbana", "https://kungstradgarden.stockholm/isbanan/", "Utomhusisbana mitt i city, öppen november–mars.", "Gratis, skridskohyra finns"),
+            ("Hammarbybacken", "https://www.skistar.com/sv/hammarbybacken/", "Skidbacke i stan med skidskola. Öppet beror på snön.", "Liftkort"),
+            ("Skansen", "https://www.skansen.se/", "Friluftsmuseum med nordiska djur; Lill-Skansen har vinteröppet.", "Entré"),
+            ("Eriksdalsbadet", "https://motionera.stockholm/trana-gymma-simma/eriksdalsbadet/", "Äventyrsbad med rutschkana och lekbassänger på Södermalm.", "Entré"),
+        ],
+        "lov": 'Stockholms stad samlar gratis lovaktiviteter för barn och unga i kalendern på <a href="https://ung.stockholm/aktuellt/?t=event&amp;c=246" rel="noopener">Ung i Stockholm</a>, med filtret Sportlov. Programmet brukar komma några veckor före lovet. Biblioteken har också egna lovprogram.',
+        "faq_what": "Populärt är museerna på Djurgården (Vasamuseet, Junibacken, Tekniska museet, Skansen), Naturhistoriska riksmuseet, skridskor i Kungsträdgården och skidor i Hammarbybacken.",
+        "faq_free": "Ja. Vasamuseet och Naturhistoriska riksmuseets utställningar är gratis för barn, Rum för Barn på Kulturhuset är gratis och det kostar inget att åka på Kungsträdgårdens isbana med egna skridskor. Staden har dessutom gratis lovaktiviteter via Ung i Stockholm.",
+    },
+    "goteborg": {
+        "namn": "Göteborg", "lan": "vastra-gotaland",
+        "scope": "Det gäller grundskolorna i Göteborgs stad; flera kranskommuner, bland andra Kungsbacka, har sportlov samma vecka. Kolla din skolas läsårstider.",
+        "intro": "Göteborg har ovanligt många museer med fri entré för barn och unga, och en djurpark som är gratis året runt.",
+        "tips": [
+            ("Universeum", "https://www.universeum.se/", "Science center med akvarier, djur och experiment.", "Entré, gratis under 3 år"),
+            ("Sjöfartsmuseet Akvariet", "https://www.sjofartsmuseetakvariet.se/", "Havet och sjöfarten, med stort akvarium.", "Gratis under 20 år"),
+            ("Världskulturmuseet", "https://www.varldskulturmuseet.se/", "Utställningar om världens kulturer, vid Korsvägen.", "Gratis under 19 år"),
+            ("Göteborgs Naturhistoriska museum", "https://www.gnm.se/", "Naturmuseum i Slottsskogen. Barn under 12 år ska ha en vuxen med sig.", "Gratis under 20 år"),
+            ("Slottsskogens djurpark", "https://goteborg.se/wps/portal/enhetssida/slottsskogen/in-english/zoo", "Älgar, sälar och pingviner, öppet året runt.", "Gratis"),
+            ("Stadsbiblioteket", "https://goteborg.se/stadsbiblioteket", "Stor barnavdelning vid Götaplatsen.", "Gratis"),
+            ("Göteborgs stadsmuseum", "https://goteborgsstadsmuseum.se/", "Göteborgs historia, i Ostindiska huset.", "Entré"),
+            ("Liseberg Oceana Vattenvärld", "https://www.liseberg.se/oceana/", "Nytt badland vid Liseberg med barnzoner, öppnar i början av 2027.", "Entré"),
+        ],
+        "lov": 'Göteborgs stad samlar lovaktiviteter i kalendern på <a href="https://goteborg.se/sportlov" rel="noopener">goteborg.se/sportlov</a>. Där finns bland annat bibliotekens sportlovsprogram, och fler aktiviteter läggs upp närmare lovet.',
+        "faq_what": "Universeum, Sjöfartsmuseet Akvariet, Naturhistoriska museet och djurparken i Slottsskogen är klassikerna, och från 2027 finns Lisebergs badland Oceana.",
+        "faq_free": "Ja. Sjöfartsmuseet Akvariet, Världskulturmuseet och Naturhistoriska museet har fri entré för barn och unga, djurparken i Slottsskogen och Stadsbiblioteket är gratis, och staden listar gratis lovaktiviteter på goteborg.se/sportlov.",
+    },
+    "malmo": {
+        "namn": "Malmö", "lan": "skane",
+        "scope": "Det gäller grundskolorna i Malmö stad och de flesta kommuner i Skåne, men kolla din skolas läsårstider.",
+        "intro": "I Malmö är museerna gratis för barn, och kommunen lägger extra många gratis aktiviteter på sportlovet.",
+        "tips": [
+            ("Teknikens och sjöfartens hus", "https://malmo.se/Uppleva-och-gora/Konst-och-museer/Malmo-museum/Besok-Malmo-museum/Oppettider-och-entreavgifter.html", "Ubåt, lekrum och experiment. Öppet även måndagar på skollov.", "Gratis 0–19 år"),
+            ("Malmöhus slott och Akvariet", "https://malmo.se/Uppleva-och-gora/Konst-och-museer/Malmo-museum/Besok-Malmo-museum/Oppettider-och-entreavgifter.html", "Slottet, stadens historia och ett akvarium.", "Gratis 0–19 år"),
+            ("Stadsbiblioteket: Kanini och Balagan", "https://malmo.se/Uppleva-och-gora/Biblioteken/Vara-bibliotek/Stadsbiblioteket/Kanini-barn-0-8-ar/Program-for-barn-0-8-ar.html", "Sagostunder och skaparverkstäder för 0–8 år, eget rum för 9–13 år.", "Gratis"),
+            ("Moderna Museet Malmö", "https://www.modernamuseet.se/malmo/", "Konst med familjeverkstäder.", "Gratis till 25 år"),
+            ("Malmö Konsthall", "https://malmokonsthall.se/", "Konsthall med skaparverkstaden Verkstan, ofta med pedagog på lov.", "Gratis"),
+            ("Hylliebadet", "https://malmo.se/Uppleva-och-gora/Bada-och-simma/Hylliebadet/Familjebad--vattenlek/Barn--och-familjebad.html", "Familjebadet Bubblan med rutschbanor, hinderbana på lov.", "Entré"),
+            ("Kirsebergs och Limhamns ishall", "https://malmo.se/Uppleva-och-gora/Idrott-och-traning/Skridskoakning.html", "Allmänhetens åkning, egna skridskor behövs.", "Gratis"),
+            ("Fritidsbanken", "https://malmo.se/Uppleva-och-gora/For-familjer-barn-och-unga/Fritidsbanken.html", "Låna skridskor och annan utrustning i två veckor.", "Gratis"),
+        ],
+        "lov": 'Malmö stad samlar gratis aktiviteter för 6–25 år på <a href="https://malmo.se/kulimalmo" rel="noopener">Kul i Malmö</a>, och lägger extra många på februarilovet. Programmet publiceras några veckor före lovet.',
+        "faq_what": "Teknikens och sjöfartens hus med ubåten, Malmöhus slott med akvariet, Stadsbibliotekets barnavdelning, Hylliebadet och skridskor i ishallarna.",
+        "faq_free": "Ja, mycket. Malmö museer är gratis för alla till och med 19 år, Moderna Museet Malmö och Malmö Konsthall är gratis, ishallarna har gratis allmänhetens åkning och skridskor kan lånas på Fritidsbanken. Kul i Malmö listar fler gratis lovaktiviteter.",
+    },
+}
