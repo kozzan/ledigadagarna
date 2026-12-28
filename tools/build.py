@@ -300,6 +300,10 @@ def page_home():
         red = [h for h in hol.year(x) if h["red"]]; k = hol.klamdagar(x)
         return (f'<tr><th scope="row"><a href="/{x}/">{x}</a></th><td class="datum">{len(red)}</td>'
                 f'<td class="d">{sum(h["date"].weekday() < 5 for h in red)}</td><td class="d"><a href="/klamdagar/{x}/">{len(k)}</a></td></tr>')
+    more = "".join(f'<a href="{href}">{text}</a>' for href, text in
+                   [("/pask/", "Påsk"), ("/midsommar/", "Midsommar"), ("/jul/", "Jul")]
+                   + [(f"/sportlov/{k}/", f"Sportlov i {v['namn']}") for k, v in C.SPORTLOV.items()]
+                   + [("/semesterlagen/", "Semesterlagen"), ("/semesterlon/", "Semesterlön"), ("/obetald-ledighet/", "Obetald ledighet")])
     body = f"""<div class="wrap cols"><div>
 {lead}
 <p>Nästa röda dag är {nxt_red["name"].lower()}, {t(d)} (vecka {hol.week(d)}), <span data-countdown="{d.isoformat()}">{days_until(d)}</span>. Just nu är det vecka {hol.week(TODAY)}.</p>
@@ -318,6 +322,8 @@ def page_home():
 <div class="ad ad-300x250 mobile-ad">Annons 300×250</div>
 <h2>År för år</h2>
 <div class="tablewrap"><table>{caption("Röda dagar och klämdagar per år")}<thead><tr><th scope="col">År</th><th scope="col" class="datum">Röda dagar</th><th scope="col" class="d">På vardagar</th><th scope="col" class="d">Klämdagar</th></tr></thead><tbody>{"".join(yr(x) for x in YEARS)}</tbody></table></div>
+<h2>Mer om ledighet och lov</h2>
+<div class="list2">{more}</div>
 {C.HOME.format(y=y)}
 </div>{sidebar(y)}</div>"""
     return {"route": "/", "title": title, "desc": desc, "priority": "1.0", "body": body}

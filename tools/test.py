@@ -1,5 +1,5 @@
 """python3 -m unittest -q tools.test — the checks that fail if a date rule breaks."""
-import unittest, datetime as dt, os, subprocess, sys
+import unittest, datetime as dt, os, re, subprocess, sys
 from tools import holidays as H
 from tools import build
 
@@ -206,6 +206,11 @@ class Site64(unittest.TestCase):
             self.assertIn('"@type": "FAQPage"', page, city)
             self.assertIn(f"ledigadagarna.se/sportlov/{city}/<", sitemap, city)
         self.assertIn('href="/sportlov/stockholm/"', built(f"skollov/{H.D.today().year}/index.html"))
+
+    def test_home_links_to_every_page_in_the_sitemap(self):
+        home = built("index.html")
+        for path in re.findall(r"<loc>https://ledigadagarna\.se(/[^<]*)</loc>", built("sitemap.xml")):
+            self.assertIn(f'href="{path}"', home, path)
 
 
 if __name__ == "__main__":
